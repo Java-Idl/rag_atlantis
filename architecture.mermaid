@@ -1,0 +1,13 @@
+flowchart TD
+    User[User] -->|HTTP Request| API[FastAPI Backend]
+    
+    subgraph "Backend Services"
+        API -->|Upload| FileProcessor[File Processor]
+        API -->|Chat| RAG[RAG Service]
+        FileProcessor -->|Embed Docs| VectorDB[(Postgres + pgvector)]
+        RAG -->|Retrieve Context| VectorDB
+        RAG -->|Get/Save History| SQLDB[(SQL Tables)]
+        RAG -->|Generate Response| LLM[LLM (Gemini/OpenAI)]
+    end
+    
+    VectorDB <--> SQLDB

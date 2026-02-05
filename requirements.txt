@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+sqlalchemy
+asyncpg
+pgvector
+langchain
+langchain-google-genai
+langchain-openai
+langchain-community
+langchain-core
+python-multipart
+pydantic-settings
+alembic
+psycopg2-binary
+python-dotenv
+tiktoken
+pypdf
