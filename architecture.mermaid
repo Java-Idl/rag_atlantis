@@ -1,13 +1,13 @@
-flowchart TD
-    User[User] -->|HTTP Request| API[FastAPI Backend]
-    
-    subgraph "Backend Services"
-        API -->|Upload| FileProcessor[File Processor]
-        API -->|Chat| RAG[RAG Service]
-        FileProcessor -->|Embed Docs| VectorDB[(Postgres + pgvector)]
-        RAG -->|Retrieve Context| VectorDB
-        RAG -->|Get/Save History| SQLDB[(SQL Tables)]
-        RAG -->|Generate Response| LLM[LLM (Gemini/OpenAI)]
+graph TD
+    User[User] -->|Chat/Upload| API[FastAPI Backend]
+    subgraph Backend
+        API -->|Upload| FileSvc[File Service]
+        API -->|Chat| ChatSvc[Chat Service / RAG]
+        FileSvc -->|Extract Text| TextProc[Text Processor]
+        TextProc -->|Embed List| Embed[Gemini Embeddings]
+        Embed -->|Store Vectors| PGVector[PostgreSQL pgvector]
+        ChatSvc -->|Retrieve Context| PGVector
+        ChatSvc -->|Get Response| LLM[Gemini 2.0 Flash]
+        ChatSvc -->|Store History| DB[PostgreSQL Database]
     end
-    
-    VectorDB <--> SQLDB
+    DB <--> PGVector

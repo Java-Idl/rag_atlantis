@@ -1,25 +1,20 @@
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
-from app.core.config import get_settings
-from app.api.routes import router as api_router
+from app.api import chat, upload
 from app.core.database import init_db
-
-settings = get_settings()
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Initialize DB (create tables)
+    # Startup
     await init_db()
     yield
+    # Shutdown
 
-app = FastAPI(
-    title=settings.PROJECT_NAME,
-    version=settings.VERSION,
-    lifespan=lifespan
-)
+app = FastAPI(title="RAG Chatbot API", lifespan=lifespan)
 
-app.include_router(api_router, prefix=settings.API_V1_STR)
+app.include_router(chat.router, prefix="/api", tags=["chat"])
+app.include_router(upload.router, prefix="/api", tags=["upload"])
 
 @app.get("/")
 async def root():
-    return {"message": "RAG Chatbot API is running", "provider": settings.LLM_PROVIDER}
+    return {"message": "RAG Chatbot API is running"}
